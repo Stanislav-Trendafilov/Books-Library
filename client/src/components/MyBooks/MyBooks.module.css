@@ -1,0 +1,136 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--on-primary-color);
+}
+
+.page {
+  flex: 1;
+  background-color: var(--on-primary-color);
+  margin-left: 6rem;
+  box-sizing: border-box;
+}
+
+.header-section {
+  margin-bottom: 2.5rem;
+  border-bottom: 3px solid var(--secondary-on-color);
+  padding-bottom: 1rem;
+}
+
+.title {
+  color: var(--primary-color-dark);
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+.my-books {
+  margin-left: 6rem;
+}
+
+@media (min-width: 768px) {
+  .page {
+    margin-left: 16rem;
+  }
+  .footer {
+    margin-left: 16rem;
+  }
+  .my-books {
+    margin-left: 16rem;
+  }
+}
+
+.form-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 1rem;
+  margin: 3rem 15rem;
+  border: 3px solid var(--secondary-on-color);
+}
+
+.section-title {
+  color: var(--primary-color-dark);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.input-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.input-group input {
+  flex: 1;
+  font-size: 1.2rem;
+  padding: 1rem;
+  border: 1.5px solid var(--secondary-on-color);
+  border-radius: 8px;
+  background: var( --secondary-on-color-500);
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-color);
+}
+
+.submit-button {
+  align-self: flex-start;
+  background-color: var(--primary-color);
+  padding: 0.8rem 2rem ;
+}
+
+.footer {
+  background-color: var(--primary-color-dark-200);
+  color: var(--on-primary-color);
+  text-align: center;
+  padding: 1rem 1.5rem;
+  font-size: 1.2rem;
+  margin-top: auto;
+  margin-left: 16rem;
+}
+
+.genres-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.genre-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 3rem;
+  border: 1.5px solid var(--secondary-on-color);
+  background: var(--secondary-on-color-500);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.genre-badge input {
+  display: none; 
+}
+
+.genre-badge:hover {
+  border-color: var(--primary-color);
+}
+
+.genre-badge-active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}

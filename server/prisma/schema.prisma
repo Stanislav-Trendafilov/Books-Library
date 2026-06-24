@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+//Table users 
+//Properties: id, name, email, created _at, updated_at all are unique
+//Put indexes and unique constraints
+//Notes: It is good to use camelCase, and map names to snake case 
+model User {
+  id        Int      @id @default(autoincrement())
+  password  String
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  books    Book[]
+  comments Comment[]
+
+  @@index([email])
+  @@map("users")
+}
+
+//Table books
+//Properties: id, user_id, name, created_at, updated_at
+//All props except user_id are required
+//Put indexes and unique constraints
+model Book {
+  id        Int      @id @default(autoincrement())
+  owner     User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int?     @map("user_id")
+  author    String
+  title     String
+  image     String   @default("")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  bookGenres BookGenre[]
+  comments   Comment[]
+
+  @@unique([author, title])
+  @@index([title])
+  @@index([userId])
+  @@map("books")
+}
+
+//Table genres
+//Properties: id, name, created_at, updated_at
+//Put indexes and unique constraints
+model Genre {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  bookGenres BookGenre[]
+
+  @@unique([name])
+  @@map("genres")
+}
+
+//Linking table (books and genres) BookGenre
+//Properties: id, book_id, genre_id, created_at, updated_at
+//Put indexes and unique constraints
+model BookGenre {
+  id        Int      @id @default(autoincrement())
+  bookId    Int      @map("book_id")
+  genreId   Int      @map("genre_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  book  Book  @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  genre Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@unique([bookId, genreId])
+  @@map("books_genres")
+}
+
+//Table comments
+//Properties: id, text, book_id, user_id, createrd_at, updated_at
+model Comment {
+  id        Int      @id @default(autoincrement())
+  bookId    Int      @map("book_id")
+  userId    Int      @map("user_id")
+  text      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  book Book @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([bookId])
+  @@map("comments")
+}

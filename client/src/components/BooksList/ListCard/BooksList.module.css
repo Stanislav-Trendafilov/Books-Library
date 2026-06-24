@@ -1,0 +1,11 @@
+.books-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.invalid-search {
+  font-size: 2rem;
+  color: var(--primary-color-100);
+}

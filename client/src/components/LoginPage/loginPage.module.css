@@ -1,0 +1,138 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  background-color: var(--on-primary-color);
+  margin-left: 6rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .page {
+    margin-left: 16rem;
+  }
+}
+
+.split-form {
+  display: flex;
+  background: white;
+  border-radius: 2rem;
+  border: 3px solid var(--secondary-on-color);
+  overflow: hidden;
+  width: 100%;
+  max-width: 65rem;
+  margin: 0 auto;
+}
+
+.split-form h2 {
+  font-size: 3rem;
+}
+
+.form-side h2 {
+  font-size: 3rem;
+  color: var(--primary-color);
+}
+
+.split-form p {
+  font-size: 1.6rem;
+}
+
+.image-side {
+  flex: 1;
+  background: linear-gradient(
+    45deg,
+    var(--primary-color),
+    var(--primary-color-light)
+  );
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.form-side {
+  flex: 1;
+  padding: 3rem;
+}
+
+.split-form input {
+  width: 100%;
+  padding: 1rem;
+  margin: 0.5rem 0;
+  border: none;
+  border-bottom: 2px solid var(--secondary-on-color);
+  font-size: 1.4rem;
+}
+
+.split-form button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  background: var(--primary-color-100);
+  color: white;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.split-form .disabled {
+  cursor: not-allowed;
+  background-color: var(--disabled-button);
+}
+
+.divider-Wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--primary-color-light);
+}
+
+.dividerText {
+  font-size: 1.2rem;
+  color: var(--primary-color-light);
+}
+
+.register-button {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 2rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.register-button:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.footer {
+  background-color: var(--primary-color-dark-200);
+  color: var(--on-primary-color);
+  text-align: center;
+  padding: 1rem 1.5rem;
+  font-size: 1.2rem;
+  margin-top: auto;
+  margin-left: 16rem;
+}

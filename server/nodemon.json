@@ -1,0 +1,1 @@
+{ "watch": ["src", ".env"], "ext": "json,ts", "exec": "tsx src/index.ts" }
